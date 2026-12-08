@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps for Dealing with Measurement Uncertainties</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1f2933; --muted: #5f6b7a;
+    --accent: #2c7a7b; --accent-soft: #e6f2f2; --border: #e1e5ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  header, main, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 56px; padding-bottom: 24px; }
+  h1 { font-size: 2rem; margin: 0 0 12px; line-height: 1.2; }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 680px; margin: 0; }
+  h2 {
+    font-size: 1.15rem; margin: 40px 0 14px; padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  a.card {
+    display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    color: inherit; text-decoration: none;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  a.card:hover, a.card:focus-visible {
+    border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.06); transform: translateY(-2px);
+    outline: none;
+  }
+  .tag {
+    align-self: flex-start; font-size: .75rem; font-weight: 600; letter-spacing: .04em;
+    color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+  }
+  .card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: .93rem; flex: 1; }
+  .go { font-size: .9rem; font-weight: 600; color: var(--accent); }
+  .note {
+    margin-top: 40px; padding: 16px 18px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; font-size: .93rem; color: var(--muted);
+  }
+  footer { padding-top: 32px; padding-bottom: 48px; font-size: .88rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+  code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; font-size: .88em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Apps for Dealing with Measurement Uncertainties</h1>
+  <p class="lead">
+    Interactive apps for physics classroom. They can be run directly in the browser without installation or login.
+  </p>
+</header>
+
+<main id="inhalt"></main>
+
+<main>
+  <div class="note">
+    Loading the apps takes a moment as R must be started in the browser.
+    Current versions of Firefox, Chrome or Edge are recommended.
+  </div>
+</main>
+
+<footer>
+
+  <p>
+    distributed under <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.de">CC0 1.0</a>.
+    Quellcode of the apps: <a href="https://github.com/en-kar/apps-mu">GitHub</a>.
+  </p>
+</footer>
+
+<script>
+  // ===== Hier Titel und Beschreibungen anpassen =====
+  const gruppen = [
+    { titel: "Direct Measurement", apps: [
+      { ordner: "S1DM", titel: "Variance of Measured Values",            text: "" },
+      { ordner: "S2DM", titel: "Determining Uncertainties",          text: "" },
+      { ordner: "S3DM", titel: "Measurement Error",       text: "" }
+    ]},
+    { titel: "Indirect Measurement", apps: [
+      { ordner: "S1IM", titel: "Addition of Absolute Uncertainties" },
+      { ordner: "S2IM", titel: "Addition of Relative Uncertainties",          text: "" }
+    ]},
+    { titel: "Graphical Analysis", apps: [
+      { ordner: "S1GA", titel: "Uncertainty Areas", text: "" },
+      { ordner: "S2GA", titel: "Line of Best Fit", text:"" },
+      { ordner: "S3GA", titel: "The Three-Line Method",             text:"" }
+    ]},
+    { titel: "Significance", apps: [
+      { ordner: "S1S", titel: "Comparison of Measurement Results", text: "" },
+      { ordner: "S2S", titel: "Box Plots", text:"" }
+    ]}
+  ];
+  // ==================================================
+
+  const ziel = document.getElementById("inhalt");
+  for (const g of gruppen) {
+    const h = document.createElement("h2");
+    h.textContent = g.titel;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    for (const a of g.apps) {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = a.ordner + "/";
+      card.innerHTML =
+        '<span class="tag"></span><h3></h3><p></p><span class="go">Open App →</span>';
+      card.querySelector(".tag").textContent = a.ordner;
+      card.querySelector("h3").textContent = a.titel;
+      card.querySelector("p").textContent = a.text;
+      grid.appendChild(card);
+    }
+    ziel.append(h, grid);
+  }
+</script>
+</body>
+</html>
